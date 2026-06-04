@@ -1,0 +1,6 @@
+{
+  "Name": "NNChallenge_MariaNavarro",
+  "ProjectType": "Process",
+  "Description": "This process retrieves specific LinkedIn information from the Tools & Technologies section of the indicated public profile and stores it in an Excel file.",
+  "MainFile": "Main.xaml"
+}

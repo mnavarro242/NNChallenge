@@ -1,0 +1,281 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SearchByName" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="User to be searched" Name="in_str_username" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:SearchByName.in_str_username>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SearchByName.in_str_username>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>SearchByName_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="The given name is searched from the Feed page.&#xA;If a profile with an exact name match appears, it will be clicked on.&#xA;If not, the first profile from the &quot;People&quot; section will be accessed." DisplayName="SearchByName" sap:VirtualizedContainerService.HintSize="897.2,1287.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;SearchByName - Start&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="02.FeedScreen" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="486.4,1098.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="11d169c5-8d82-43ab-8b97-4aa9d7573882" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="484.8,896" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="sd2:DataTable" Name="dtt_results" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into '01.SearchBar_Input'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Text="[in_str_username.Trim]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="linkedin.com/feed" ContentHash="fzeoXsCApEuM92it03fnKQ" DesignTimeRectangle="317, 171, 350, 43" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' componentkey='SearchResults_SearchTyahInputRef' parentid='root' placeholder='Search' /&gt;" Guid="2bf73094-4abf-43ca-a644-af1f09d8ab5e" Reference="VOjWs5vmV06YPfSBinf0Xw/VJf88_zj40CPWPq_XLjS9Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NTypeInto>
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts '01.SearchBar_Input'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" InteractionMode="HardwareEvents" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Shortcuts="[d(hk)][k(Enter)][u(hk)]" Version="V5">
+              <uix:NKeyboardShortcuts.Target>
+                <uix:TargetAnchorable BrowserURL="linkedin.com/feed" ContentHash="fzeoXsCApEuM92it03fnKQ" DesignTimeRectangle="317, 171, 350, 43" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' componentkey='SearchResults_SearchTyahInputRef' parentid='root' placeholder='Search' /&gt;" Guid="2bf73094-4abf-43ca-a644-af1f09d8ab5e" Reference="VOjWs5vmV06YPfSBinf0Xw/VJf88_zj40CPWPq_XLjS9Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NKeyboardShortcuts.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NKeyboardShortcuts>
+            <uix:NCheckState DisplayName="Check App State '02.FirstResult_Button'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="451.2,722.4" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="449.6,164.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Exact match found&quot;]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:LogMessage>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="2" DisplayName="Click '02.FirstResult_Button'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/all" ContentHash="ismM8brFl0GFZ5XMfF--wQ" DesignTimeRectangle="666, 346, 202, 27" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' • 1st' parentid='workspace' tag='SPAN' /&gt;&lt;nav up='2' /&gt;&lt;webctrl aaname='*' parentid='workspace' tag='A' /&gt;" Guid="2d923720-c183-4fe0-ae3d-fdc3c8be1969" Reference="VOjWs5vmV06YPfSBinf0Xw/OeF4HDgSckmE1X8Sbma3bg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="449.6,221.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Exact match not found. Navigation to first result.&quot;]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:LogMessage>
+                  <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DelayBefore="2" DisplayName="Extract Table Data results" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Profiles'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='href'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dtt_results]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Version="V5">
+                    <uix:NExtractDataGeneric.Target>
+                      <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/search/results/all/?keywords=Bill%20Gates&amp;origin=GLOBAL_SEARCH_HEADER" ContentHash="RkCaKivut0asm2WpVdr58Q" DesignTimeRectangle="556, 443, 688, 638" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='list' tag='DIV' /&gt;" Guid="1caec3b2-f2a9-4d4e-9ad4-413831eab914" Reference="VOjWs5vmV06YPfSBinf0Xw/w40NbvSdQkO5n3bQSe3ynw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NExtractDataGeneric.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NExtractDataGeneric>
+                  <uix:NGoToUrl DisplayName="Go To first profile" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="11d169c5-8d82-43ab-8b97-4aa9d7573882" Url="[dtt_results(0)(0).ToString]" Version="V5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NGoToUrl>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/all" ContentHash="ismM8brFl0GFZ5XMfF--wQ" DesignTimeRectangle="666, 346, 202, 27" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' • 1st' parentid='workspace' tag='SPAN' /&gt;&lt;nav up='2' /&gt;&lt;webctrl aaname='*' parentid='workspace' tag='A' /&gt;" Guid="2d923720-c183-4fe0-ae3d-fdc3c8be1969" Reference="VOjWs5vmV06YPfSBinf0Xw/OeF4HDgSckmE1X8Sbma3bg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="NKb3wPUEM0Sjd-JO_w-S_g" IconBase64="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" Reference="VOjWs5vmV06YPfSBinf0Xw/E2iqgIXW90OpfizLbK_WMA" Selector="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" Url="https://www.linkedin.com/feed/" Version="V3">
+          <uix:TargetApp.Arguments>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.Arguments>
+          <uix:TargetApp.WorkingDirectory>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.WorkingDirectory>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486.4,48" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;SearchByName - End&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

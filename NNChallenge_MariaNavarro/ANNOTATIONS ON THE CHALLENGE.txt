@@ -1,0 +1,1 @@
+I am aware that querying data through an API would be the most robust and high-speed solution for a web scraping task. However, after doing some research and learning that LinkedIn is quite restrictive regarding what can be accessed through its API for free, I have decided to design the solution around UI interaction, implementing best practices to ensure optimal performance.
